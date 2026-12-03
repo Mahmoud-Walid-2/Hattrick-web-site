@@ -6,7 +6,8 @@ import {
   FALLBACK_SHIPPING_RATES,
 } from "@/lib/constants/mock-data";
 import { Product } from "@/types/product";
-import { FlashOffer, ShippingRate } from "@/types/store";
+import { FlashOffer, ShippingRate, StorefrontConfig } from "@/types/store";
+import { DEFAULT_STOREFRONT_CONFIG } from "@/lib/constants/storefront-defaults";
 
 export async function getActiveProducts(): Promise<Product[]> {
   const supabase = getPublicSupabase();
@@ -16,6 +17,7 @@ export async function getActiveProducts(): Promise<Product[]> {
     .from("products")
     .select("*, variants:product_variants(*)")
     .eq("is_active", true)
+    .order("sort_order", { ascending: true })
     .order("created_at", { ascending: false });
 
   if (error || !data) {
@@ -100,4 +102,22 @@ export async function getFeaturedPromo(): Promise<{
     .maybeSingle();
 
   return data ?? null;
+}
+
+export async function getStorefrontConfig(): Promise<StorefrontConfig> {
+  const supabase = getPublicSupabase();
+  if (!supabase) return DEFAULT_STOREFRONT_CONFIG;
+
+  const { data } = await supabase
+    .from("store_settings")
+    .select("store_config")
+    .eq("id", "default")
+    .maybeSingle();
+
+  if (!data?.store_config) return DEFAULT_STOREFRONT_CONFIG;
+
+  return {
+    ...DEFAULT_STOREFRONT_CONFIG,
+    ...(data.store_config as Partial<StorefrontConfig>),
+  };
 }

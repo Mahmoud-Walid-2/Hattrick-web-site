@@ -16,9 +16,12 @@ create table if not exists public.products (
   compare_at_price numeric(10, 2),
   images text[] not null default '{}',
   badge_text text,
+  sort_order integer not null default 0,
   is_active boolean not null default true,
   created_at timestamptz not null default now()
 );
+
+alter table public.products add column if not exists sort_order integer not null default 0;
 
 -- 2. Product Variants (Size + Color + Stock)
 create table if not exists public.product_variants (
@@ -112,8 +115,11 @@ create table if not exists public.store_settings (
   id text primary key default 'default',
   shipping_mode text not null default 'bosta_live' check (shipping_mode in ('bosta_live', 'manual_rates')),
   free_shipping_threshold numeric(10, 2) not null default 0 check (free_shipping_threshold >= 0),
+  store_config jsonb,
   updated_at timestamptz not null default now()
 );
+
+alter table public.store_settings add column if not exists store_config jsonb;
 
 alter table public.store_settings enable row level security;
 drop policy if exists "Public read store settings" on public.store_settings;

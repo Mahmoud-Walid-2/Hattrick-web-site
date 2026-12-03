@@ -47,4 +47,4 @@ Full-stack Arabic (`dir="rtl"`) athletic streetwear e-commerce platform built wi
   - `store/` — `HeroSection.tsx`, `CountdownTimer.tsx`, `CollectionTabs.tsx`, `ProductCard.tsx`, `FlashBanner.tsx`, `ProductDetailView.tsx`.
   - `checkout/` — `CheckoutClient.tsx`.
   - `tracking/` — `OrderTimeline.tsx`, `TrackingClientView.tsx`.
-  - `admin/` — `PinGate.tsx`, `AdminDashboard.tsx`, `OrdersTab.tsx`, `ProductsTab.tsx`, `PromosShippingTab.tsx`.
+  - `admin/` — `PinGate.tsx`, `AdminDashboard.tsx`, `OrdersTab.tsx`, `ProductsTab.tsx`, `StorefrontTab.tsx`, `PromosShippingTab.tsx`.

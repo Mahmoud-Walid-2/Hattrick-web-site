@@ -42,3 +42,24 @@ export interface FlashOffer {
   ends_at: string;
   is_active: boolean;
 }
+
+export type StoreSectionId = "hero" | "collections" | "pants" | "flash_banner";
+
+export interface StoreSectionConfig {
+  id: StoreSectionId;
+  label: string;
+  enabled: boolean;
+}
+
+export interface StorefrontConfig {
+  marquee_enabled: boolean;
+  marquee_items: string[];
+  hero_badge: string;
+  hero_title_1: string;
+  hero_title_2: string;
+  hero_subtitle: string;
+  hero_cta_text: string;
+  hero_image: string;
+  grid_columns: 3 | 4;
+  sections: StoreSectionConfig[];
+}

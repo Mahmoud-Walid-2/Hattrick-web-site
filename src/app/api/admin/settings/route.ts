@@ -1,6 +1,7 @@
 import { NextResponse } from "next/server";
 import { isAdminAuthenticated } from "@/lib/auth/admin-session";
 import { getAdminSupabase } from "@/lib/supabase/server";
+import { DEFAULT_STOREFRONT_CONFIG } from "@/lib/constants/storefront-defaults";
 
 export async function GET() {
   if (!(await isAdminAuthenticated())) {
@@ -10,7 +11,11 @@ export async function GET() {
   const supabase = getAdminSupabase();
   if (!supabase) {
     return NextResponse.json({
-      settings: { shipping_mode: "bosta_live", free_shipping_threshold: 0 },
+      settings: {
+        shipping_mode: "bosta_live",
+        free_shipping_threshold: 0,
+        store_config: DEFAULT_STOREFRONT_CONFIG,
+      },
     });
   }
 
@@ -21,7 +26,14 @@ export async function GET() {
     .maybeSingle();
 
   return NextResponse.json({
-    settings: data ?? { shipping_mode: "bosta_live", free_shipping_threshold: 0 },
+    settings: {
+      shipping_mode: data?.shipping_mode ?? "bosta_live",
+      free_shipping_threshold: data?.free_shipping_threshold ?? 0,
+      store_config: {
+        ...DEFAULT_STOREFRONT_CONFIG,
+        ...(data?.store_config ?? {}),
+      },
+    },
   });
 }
 
@@ -36,16 +48,33 @@ export async function PATCH(req: Request) {
   }
 
   const body = await req.json();
-  const shippingMode =
-    body?.shipping_mode === "manual_rates" ? "manual_rates" : "bosta_live";
-  const threshold = Math.max(0, Number(body?.free_shipping_threshold ?? 0));
 
-  const { error } = await supabase.from("store_settings").upsert({
+  const { data: existing } = await supabase
+    .from("store_settings")
+    .select("*")
+    .eq("id", "default")
+    .maybeSingle();
+
+  const payload = {
     id: "default",
-    shipping_mode: shippingMode,
-    free_shipping_threshold: threshold,
+    shipping_mode:
+      body?.shipping_mode !== undefined
+        ? body.shipping_mode === "manual_rates"
+          ? "manual_rates"
+          : "bosta_live"
+        : existing?.shipping_mode ?? "bosta_live",
+    free_shipping_threshold:
+      body?.free_shipping_threshold !== undefined
+        ? Math.max(0, Number(body.free_shipping_threshold))
+        : existing?.free_shipping_threshold ?? 0,
+    store_config:
+      body?.store_config !== undefined
+        ? body.store_config
+        : existing?.store_config ?? DEFAULT_STOREFRONT_CONFIG,
     updated_at: new Date().toISOString(),
-  });
+  };
+
+  const { error } = await supabase.from("store_settings").upsert(payload);
 
   if (error) {
     return NextResponse.json({ error: error.message }, { status: 400 });

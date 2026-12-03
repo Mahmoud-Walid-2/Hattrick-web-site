@@ -16,6 +16,7 @@ export async function GET() {
   const { data, error } = await supabase
     .from("products")
     .select("*, variants:product_variants(*)")
+    .order("sort_order", { ascending: true })
     .order("created_at", { ascending: false });
 
   if (error) {
@@ -119,6 +120,16 @@ export async function PATCH(req: Request) {
       .from("product_variants")
       .update({ stock: Number(body.stock ?? 0) })
       .eq("id", body.variant_id);
+
+    if (error) return NextResponse.json({ error: error.message }, { status: 400 });
+    return NextResponse.json({ ok: true });
+  }
+
+  if (body?.product_id && body?.sort_order !== undefined) {
+    const { error } = await supabase
+      .from("products")
+      .update({ sort_order: Number(body.sort_order) })
+      .eq("id", body.product_id);
 
     if (error) return NextResponse.json({ error: error.message }, { status: 400 });
     return NextResponse.json({ ok: true });

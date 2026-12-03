@@ -114,6 +114,11 @@ export function PromosShippingTab() {
     }
   };
 
+  const stopOffers = async () => {
+    const res = await fetch("/api/admin/offers", { method: "DELETE" });
+    if (res.ok) showToast("تم إيقاف العرض والعداد التنازلي");
+  };
+
   return (
     <div className="space-y-8">
       {/* Flash Offer Countdown */}
@@ -141,7 +146,10 @@ export function PromosShippingTab() {
             placeholder="المدة بالساعات (مثال: 48)"
             className="h-10 px-3 rounded-xl bg-surface-high border border-outline-variant text-sm font-mono text-on-surface outline-none"
           />
-          <Button type="submit">تفعيل العرض الآن</Button>
+          <div className="flex gap-2">
+            <Button type="submit" className="flex-1">تفعيل العرض الآن</Button>
+            <Button type="button" variant="destructive" onClick={stopOffers}>إيقاف العرض</Button>
+          </div>
         </div>
       </form>
 

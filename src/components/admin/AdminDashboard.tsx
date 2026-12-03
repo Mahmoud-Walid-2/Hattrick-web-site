@@ -2,13 +2,14 @@
 
 import { useState } from "react";
 import Link from "next/link";
-import { LogOut, Package, Percent, ShoppingCart, ExternalLink, AlertTriangle } from "lucide-react";
+import { LogOut, Package, Percent, ShoppingCart, ExternalLink, AlertTriangle, LayoutTemplate } from "lucide-react";
 import { PinGate } from "./PinGate";
 import { OrdersTab } from "./OrdersTab";
 import { ProductsTab } from "./ProductsTab";
 import { PromosShippingTab } from "./PromosShippingTab";
+import { StorefrontTab } from "./StorefrontTab";
 
-type Tab = "orders" | "products" | "settings";
+type Tab = "orders" | "products" | "storefront" | "settings";
 
 export function AdminDashboard({
   initialAuth,
@@ -76,6 +77,7 @@ export function AdminDashboard({
           {[
             { key: "orders" as Tab, label: "الطلبات", icon: ShoppingCart },
             { key: "products" as Tab, label: "المنتجات والمخزون", icon: Package },
+            { key: "storefront" as Tab, label: "تصميم وترتيب المتجر", icon: LayoutTemplate },
             { key: "settings" as Tab, label: "الخصومات والشحن والعروض", icon: Percent },
           ].map((t) => {
             const Icon = t.icon;
@@ -100,6 +102,7 @@ export function AdminDashboard({
 
         {tab === "orders" && <OrdersTab />}
         {tab === "products" && <ProductsTab />}
+        {tab === "storefront" && <StorefrontTab />}
         {tab === "settings" && <PromosShippingTab />}
       </main>
     </div>

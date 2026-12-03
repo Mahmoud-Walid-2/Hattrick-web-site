@@ -20,7 +20,13 @@ const CATEGORIES: { key: ProductCategory | "all"; label: string }[] = [
   { key: "tees", label: "تيشيرتات" },
 ];
 
-export function CollectionTabs({ products }: { products: Product[] }) {
+export function CollectionTabs({
+  products,
+  gridColumns = 4,
+}: {
+  products: Product[];
+  gridColumns?: 3 | 4;
+}) {
   const [activeTab, setActiveTab] = useState<CollectionTag | "all">("all");
   const [activeCategory, setActiveCategory] = useState<ProductCategory | "all">("all");
   const [searchInput, setSearchInput] = useState("");
@@ -167,7 +173,11 @@ export function CollectionTabs({ products }: { products: Product[] }) {
           </button>
         </div>
       ) : (
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+        <div
+          className={`grid grid-cols-1 sm:grid-cols-2 ${
+            gridColumns === 3 ? "lg:grid-cols-3" : "lg:grid-cols-4"
+          } gap-5`}
+        >
           {filtered.map((product) => (
             <ProductCard key={product.id} product={product} />
           ))}

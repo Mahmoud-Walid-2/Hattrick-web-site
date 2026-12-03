@@ -1,0 +1,41 @@
+{
+  "tafraPassportVersion": "1.0",
+  "title": "HATTRICK Storefront",
+  "client": "HATTRICK",
+  "type": "web",
+  "status": "completed",
+  "date": "2026-12-03",
+  "liveLink": "https://hattrick-web-site.vercel.app",
+  "adminLink": "https://hattrick-web-site.vercel.app/ht-vault-9x4k",
+  "description": "متجر إلكتروني متكامل لبراند HATTRICK للملابس الكاجوال والستريت وير باللغة العربية (RTL) مع وضعين فاتح وداكن، طلب سريع بدون تسجيل (الدفع عند الاستلام)، تتبع الطلبات عبر رابط محمي برقم الموبايل، ربط شحن بوسطة (API v2 + Webhook) من الغربية، ولوحة تحكم سرية محمية برقم سري.",
+  "techStack": [
+    "Next.js 16.5",
+    "React 19",
+    "TypeScript",
+    "Tailwind CSS v4",
+    "Supabase (PostgreSQL + Storage)",
+    "Bosta API v2",
+    "Vercel"
+  ],
+  "vault": {
+    "dbProvider": "Supabase (PostgreSQL)",
+    "dbAccountEmail": "mahmoud7320039912@gmail.com",
+    "dbProjectId": "qckrnekoxigtrgwrnddf",
+    "dbHealthUrl": "https://qckrnekoxigtrgwrnddf.supabase.co/rest/v1/",
+    "hostingProvider": "Vercel",
+    "hostingAccountEmail": "mahmoud7320039912@gmail.com",
+    "hostingDashboardUrl": "https://vercel.com/dashboard",
+    "repoUrl": "https://github.com/Mahmoud-Walid-2/Hattrick-web-site.git",
+    "repoAccount": "Mahmoud-Walid-2",
+    "repoBranch": "main",
+    "domainRegistrar": "Vercel",
+    "domainAccountEmail": "mahmoud7320039912@gmail.com",
+    "domainExpiry": "",
+    "mediaProvider": "Supabase Storage",
+    "mediaAccount": "qckrnekoxigtrgwrnddf (bucket: product-images)",
+    "adminDemoEmail": "PIN-only (/ht-vault-9x4k)",
+    "adminDemoNotes": "الدخول بالرقم السري ADMIN_PIN فقط عبر المسار السري /ht-vault-9x4k",
+    "envSnippet": "NEXT_PUBLIC_SUPABASE_URL=https://qckrnekoxigtrgwrnddf.supabase.co\nNEXT_PUBLIC_SUPABASE_ANON_KEY=...\nNEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY=...\nSUPABASE_SERVICE_ROLE_KEY=...\nADMIN_PIN=...\nADMIN_SESSION_SECRET=...\nBOSTA_API_KEY=...\nBOSTA_WEBHOOK_SECRET=...",
+    "revivalGuide": "1. اسحب الكود من GitHub (Mahmoud-Walid-2/Hattrick-web-site) وشغّل npm install.\n2. أنشئ مشروع Supabase جديد وشغّل ملف supabase/schema.sql في SQL Editor لإنشاء الجداول، Bucket الصور (product-images)، ودالة create_cod_order الذرية.\n3. أضف متغيرات البيئة في .env.local أو Vercel (Supabase URL & Keys, ADMIN_PIN, ADMIN_SESSION_SECRET, BOSTA_API_KEY, BOSTA_WEBHOOK_SECRET).\n4. في لوحة تحكم بوسطة أضف رابط الـ Webhook: https://hattrick-web-site.vercel.app/api/webhooks/bosta مع الهيدر x-bosta-secret.\n5. شغّل npm run build أو اربط الريبو على Vercel للنشر."
+  }
+}

@@ -55,3 +55,20 @@ export async function POST(req: Request) {
   if (error) return NextResponse.json({ error: error.message }, { status: 400 });
   return NextResponse.json({ offer: data }, { status: 201 });
 }
+
+export async function DELETE() {
+  if (!(await isAdminAuthenticated())) {
+    return NextResponse.json({ error: "غير مصرح" }, { status: 401 });
+  }
+
+  const supabase = getAdminSupabase();
+  if (!supabase) return NextResponse.json({ error: "قاعدة البيانات غير مفعلة" }, { status: 503 });
+
+  const { error } = await supabase
+    .from("flash_offers")
+    .update({ is_active: false })
+    .eq("is_active", true);
+
+  if (error) return NextResponse.json({ error: error.message }, { status: 400 });
+  return NextResponse.json({ ok: true });
+}
