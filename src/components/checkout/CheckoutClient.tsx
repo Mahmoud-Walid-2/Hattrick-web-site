@@ -218,7 +218,7 @@ export function CheckoutClient({ shippingRates }: { shippingRates: ShippingRate[
               >
                 {shippingRates.map((r) => (
                   <option key={r.id} value={r.governorate}>
-                    {r.governorate} ({formatEGP(r.fee)})
+                    {r.governorate}
                   </option>
                 ))}
               </select>
