@@ -1,0 +1,167 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+:root {
+  --brand-lime: #c8f904;
+  --on-brand-lime: #161e00;
+  --brand-offwhite: #f4f4ee;
+  --brand-slate: #7c8489;
+
+  --primary: #516600;
+  --on-primary: #ffffff;
+  --primary-container: #c8f904;
+  --on-primary-container: #161e00;
+  --secondary: #516600;
+  --secondary-container: #ceeb78;
+  --on-secondary-container: #161e00;
+  --error: #ba1a1a;
+  --error-container: #ffdad6;
+  --on-error-container: #93000a;
+
+  --surface: #f5faff;
+  --surface-dim: #d5dbe0;
+  --surface-bright: #ffffff;
+  --surface-lowest: #ffffff;
+  --surface-low: #eff4fa;
+  --surface-container: #e9eef4;
+  --surface-high: #e3e9ee;
+  --surface-highest: #dde3e8;
+  --on-surface: #161c20;
+  --on-surface-muted: #525d64;
+  --outline: #747a60;
+  --outline-variant: #c4c9ac;
+  --lime-accent-text: #516600;
+}
+
+.dark {
+  --primary: #ffffff;
+  --on-primary: #283500;
+  --primary-container: #c4f400;
+  --on-primary-container: #161e00;
+  --secondary: #b6d262;
+  --secondary-container: #576e00;
+  --on-secondary-container: #d3f07c;
+  --error: #ffb4ab;
+  --error-container: #93000a;
+  --on-error-container: #ffdad6;
+
+  --surface: #0e1418;
+  --surface-dim: #090f13;
+  --surface-bright: #343a3e;
+  --surface-lowest: #090f13;
+  --surface-low: #161c20;
+  --surface-container: #1a2024;
+  --surface-high: #252b2f;
+  --surface-highest: #30363a;
+  --on-surface: #dde3e8;
+  --on-surface-muted: #8b959c;
+  --outline: #8e9379;
+  --outline-variant: #444933;
+  --lime-accent-text: #c8f904;
+}
+
+@theme inline {
+  --color-brand-lime: var(--brand-lime);
+  --color-on-brand-lime: var(--on-brand-lime);
+  --color-brand-offwhite: var(--brand-offwhite);
+  --color-brand-slate: var(--brand-slate);
+
+  --color-primary: var(--primary);
+  --color-on-primary: var(--on-primary);
+  --color-primary-container: var(--primary-container);
+  --color-on-primary-container: var(--on-primary-container);
+  --color-error: var(--error);
+  --color-error-container: var(--error-container);
+  --color-on-error-container: var(--on-error-container);
+
+  --color-surface: var(--surface);
+  --color-surface-dim: var(--surface-dim);
+  --color-surface-bright: var(--surface-bright);
+  --color-surface-lowest: var(--surface-lowest);
+  --color-surface-low: var(--surface-low);
+  --color-surface-container: var(--surface-container);
+  --color-surface-high: var(--surface-high);
+  --color-surface-highest: var(--surface-highest);
+  --color-on-surface: var(--on-surface);
+  --color-on-surface-muted: var(--on-surface-muted);
+  --color-outline: var(--outline);
+  --color-outline-variant: var(--outline-variant);
+  --color-lime-text: var(--lime-accent-text);
+
+  --font-display: var(--font-cairo), sans-serif;
+  --font-headline: var(--font-cairo), sans-serif;
+  --font-body: var(--font-tajawal), sans-serif;
+  --font-mono: var(--font-source-code-pro), monospace;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: var(--surface);
+  color: var(--on-surface);
+  font-family: var(--font-tajawal), sans-serif;
+  transition: background-color 200ms ease, color 200ms ease;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+@keyframes marqueeRtl {
+  0% {
+    transform: translateX(0%);
+  }
+  100% {
+    transform: translateX(50%);
+  }
+}
+
+@keyframes fadeSlideUp {
+  0% {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-marquee {
+  display: flex;
+  width: max-content;
+  animation: marqueeRtl 24s linear infinite;
+}
+
+.animate-marquee:hover {
+  animation-play-state: paused;
+}
+
+.animate-hero-1 {
+  animation: fadeSlideUp 380ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.animate-hero-2 {
+  animation: fadeSlideUp 380ms cubic-bezier(0.16, 1, 0.3, 1) 80ms both;
+}
+
+.animate-hero-3 {
+  animation: fadeSlideUp 380ms cubic-bezier(0.16, 1, 0.3, 1) 160ms both;
+}
+
+.animate-panel-in {
+  animation: fadeSlideUp 260ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-marquee,
+  .animate-hero-1,
+  .animate-hero-2,
+  .animate-hero-3,
+  .animate-panel-in {
+    animation: none !important;
+  }
+}
