@@ -48,7 +48,16 @@ export async function POST(req: Request) {
     }
 
     const normalizedPhone = normalizeEgyptianPhone(rawPhone);
-    const liveBostaFee = await calculateBostaShippingFee(governorate, 1000);
+    const { data: settings } = await supabase
+      .from("store_settings")
+      .select("shipping_mode")
+      .eq("id", "default")
+      .maybeSingle();
+
+    const useBostaLive = settings?.shipping_mode !== "manual_rates";
+    const liveBostaFee = useBostaLive
+      ? await calculateBostaShippingFee(governorate, 1000)
+      : null;
 
     const { data, error } = await supabase.rpc("create_cod_order", {
       p_customer_name: name,

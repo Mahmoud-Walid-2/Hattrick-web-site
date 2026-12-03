@@ -340,10 +340,14 @@ export function CheckoutClient({ shippingRates }: { shippingRates: ShippingRate[
             )}
             <div className="flex justify-between text-on-surface-muted">
               <span>
-                الشحن ({governorate}) {bostaFee !== null ? "• بوسطة" : ""}
+                الشحن ({governorate}) {bostaFee !== null && bostaFee > 0 ? "• بوسطة" : ""}
               </span>
               <span className="font-mono tabular-nums">
-                {bostaFeeLoading ? "..." : formatEGP(shippingFee)}
+                {bostaFeeLoading
+                  ? "..."
+                  : shippingFee === 0
+                  ? "شحن مجاني"
+                  : formatEGP(shippingFee)}
               </span>
             </div>
             <div className="pt-3 border-t border-outline-variant flex justify-between items-baseline">

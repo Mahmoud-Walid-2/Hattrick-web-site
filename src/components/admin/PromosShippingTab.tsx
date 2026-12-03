@@ -19,15 +19,25 @@ export function PromosShippingTab() {
   const [offerTitle, setOfferTitle] = useState("");
   const [offerHours, setOfferHours] = useState("48");
 
+  const [shippingMode, setShippingMode] = useState<"bosta_live" | "manual_rates">("bosta_live");
+  const [freeThreshold, setFreeThreshold] = useState("0");
+  const [savingSettings, setSavingSettings] = useState(false);
+
   const loadAll = async () => {
-    const [pRes, sRes] = await Promise.all([
+    const [pRes, sRes, stRes] = await Promise.all([
       fetch("/api/admin/promos"),
       fetch("/api/admin/shipping"),
+      fetch("/api/admin/settings"),
     ]);
     const pData = await pRes.json();
     const sData = await sRes.json();
+    const stData = await stRes.json();
     setPromos(pData.promos ?? []);
     setRates(sData.rates ?? []);
+    if (stData.settings) {
+      setShippingMode(stData.settings.shipping_mode === "manual_rates" ? "manual_rates" : "bosta_live");
+      setFreeThreshold(String(stData.settings.free_shipping_threshold ?? 0));
+    }
   };
 
   useEffect(() => {
@@ -70,6 +80,25 @@ export function PromosShippingTab() {
       body: JSON.stringify({ id, fee, estimated_days }),
     });
     if (res.ok) showToast("تم تحديث سعر الشحن");
+  };
+
+  const saveShippingSettings = async (e: React.FormEvent) => {
+    e.preventDefault();
+    setSavingSettings(true);
+    try {
+      const res = await fetch("/api/admin/settings", {
+        method: "PATCH",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          shipping_mode: shippingMode,
+          free_shipping_threshold: Number(freeThreshold || 0),
+        }),
+      });
+      if (res.ok) showToast("تم حفظ إعدادات الشحن");
+      else showToast("تعذر حفظ الإعدادات", "error");
+    } finally {
+      setSavingSettings(false);
+    }
   };
 
   const launchOffer = async (e: React.FormEvent) => {
@@ -183,11 +212,50 @@ export function PromosShippingTab() {
       </div>
 
       {/* Governorate Shipping */}
-      <div className="p-5 rounded-2xl bg-surface-container border border-outline-variant space-y-4">
+      <div className="p-5 rounded-2xl bg-surface-container border border-outline-variant space-y-5">
         <h2 className="font-headline font-bold text-base text-on-surface flex items-center gap-2">
           <Truck className="w-4 h-4 text-lime-text" />
-          <span>أسعار الشحن حسب المحافظة</span>
+          <span>إعدادات وأسعار الشحن</span>
         </h2>
+
+        <form
+          onSubmit={saveShippingSettings}
+          className="p-4 rounded-xl bg-surface-high border border-outline-variant grid grid-cols-1 sm:grid-cols-3 gap-3 items-end"
+        >
+          <div className="space-y-1">
+            <label className="text-xs font-headline font-bold text-on-surface block">
+              طريقة حساب الشحن
+            </label>
+            <select
+              value={shippingMode}
+              onChange={(e) =>
+                setShippingMode(e.target.value as "bosta_live" | "manual_rates")
+              }
+              className="w-full h-10 px-3 rounded-xl bg-surface-container border border-outline-variant text-xs font-headline font-bold text-on-surface outline-none"
+            >
+              <option value="bosta_live">تسعير بوسطة المباشر (من الغربية)</option>
+              <option value="manual_rates">أسعار المحافظات اليدوية (من الجدول أدناه)</option>
+            </select>
+          </div>
+
+          <div className="space-y-1">
+            <label className="text-xs font-headline font-bold text-on-surface block">
+              حد الشحن المجاني (ج.م) — 0 لإلغائه
+            </label>
+            <input
+              type="number"
+              min={0}
+              value={freeThreshold}
+              onChange={(e) => setFreeThreshold(e.target.value)}
+              placeholder="مثال: 1500"
+              className="w-full h-10 px-3 rounded-xl bg-surface-container border border-outline-variant font-mono text-sm text-on-surface outline-none"
+            />
+          </div>
+
+          <Button type="submit" loading={savingSettings} className="h-10">
+            حفظ إعدادات الشحن
+          </Button>
+        </form>
 
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
           {rates.map((r) => (

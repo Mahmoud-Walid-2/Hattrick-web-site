@@ -107,6 +107,22 @@ create table if not exists public.order_items (
   line_total numeric(10, 2) not null
 );
 
+-- 8. Store Settings (Shipping Mode & Free Shipping Threshold)
+create table if not exists public.store_settings (
+  id text primary key default 'default',
+  shipping_mode text not null default 'bosta_live' check (shipping_mode in ('bosta_live', 'manual_rates')),
+  free_shipping_threshold numeric(10, 2) not null default 0 check (free_shipping_threshold >= 0),
+  updated_at timestamptz not null default now()
+);
+
+alter table public.store_settings enable row level security;
+drop policy if exists "Public read store settings" on public.store_settings;
+create policy "Public read store settings" on public.store_settings for select using (true);
+
+insert into public.store_settings (id, shipping_mode, free_shipping_threshold)
+values ('default', 'bosta_live', 0)
+on conflict (id) do nothing;
+
 -- Indexes
 create index if not exists idx_products_slug on public.products(slug);
 create index if not exists idx_variants_product on public.product_variants(product_id);
@@ -161,6 +177,7 @@ declare
   v_order_code text;
   v_tracking_token text;
   v_qty integer;
+  v_free_threshold numeric(10, 2) := 0;
 begin
   if jsonb_array_length(p_items) = 0 then
     raise exception 'السلة فارغة';
@@ -238,6 +255,14 @@ begin
     update public.promo_codes
     set used_count = used_count + 1
     where id = v_promo.id;
+  end if;
+
+  select coalesce(free_shipping_threshold, 0) into v_free_threshold
+  from public.store_settings
+  where id = 'default';
+
+  if v_free_threshold > 0 and v_subtotal >= v_free_threshold then
+    v_shipping_fee := 0;
   end if;
 
   v_total := greatest(v_subtotal - v_discount, 0) + v_shipping_fee;
