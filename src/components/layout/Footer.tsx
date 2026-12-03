@@ -22,7 +22,7 @@ export function Footer() {
             </div>
             <div>
               <h4 className="font-headline font-bold text-sm text-on-surface">خامات أصلية مضمونة</h4>
-              <p className="text-xs text-on-surface-muted mt-1">أقطان ثقيلة وقصّات رياضية مصممة للتحمل.</p>
+              <p className="text-xs text-on-surface-muted mt-1">أقطان ثقيلة وقصّات عصرية مصممة للراحة والشياكة.</p>
             </div>
           </div>
 
@@ -40,7 +40,7 @@ export function Footer() {
         <div className="pt-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-on-surface-muted">
           <div className="flex items-center gap-2">
             <span className="font-display font-extrabold text-sm text-on-surface">HATTRICK</span>
-            <span>— ملابس رياضية وستريت وير</span>
+            <span>— ملابس كاجوال وستريت وير</span>
           </div>
           <div className="flex items-center gap-5">
             <Link href="/#collections" className="hover:text-lime-text transition-colors">

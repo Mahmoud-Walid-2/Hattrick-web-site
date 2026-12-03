@@ -34,7 +34,7 @@ export default async function HomePage() {
                 البناطيل والكارجو
               </h2>
               <p className="text-sm text-on-surface-muted mt-1">
-                قصّات مريحة وأقمشة عملية للاستخدام اليومي والتمرين
+                قصّات مريحة وأقمشة عملية للاستخدام والخروج اليومي
               </p>
             </div>
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">

@@ -28,13 +28,13 @@ export function HeroSection({ offer }: { offer: FlashOffer | null }) {
           </div>
 
           <h1 className="animate-hero-2 font-display font-extrabold text-3xl sm:text-5xl leading-tight text-on-surface">
-            أداء رياضي جريء،
-            <span className="block text-lime-text mt-1">مصمم للشارع والملعب.</span>
+            ستايل ستريت وير جريء،
+            <span className="block text-lime-text mt-1">مصمم لإطلالتك اليومية.</span>
           </h1>
 
           <p className="animate-hero-3 text-base sm:text-lg text-on-surface-muted max-w-xl leading-relaxed">
             {offer?.subtitle ??
-              "تشكيلة هاتريك من الترينجات والهوديز وبناطيل الكارجو بخامات قطنية ثقيلة وقصّات أوفرسايز احترافية مع دفع عند الاستلام."}
+              "تشكيلة هاتريك من الأطقم والهوديز وبناطيل الكارجو بخامات قطنية ثقيلة وقصّات أوفرسايز عصرية مع دفع عند الاستلام."}
           </p>
 
           {offer?.ends_at && (

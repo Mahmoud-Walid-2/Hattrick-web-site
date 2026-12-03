@@ -322,7 +322,7 @@ on conflict (code) do nothing;
 insert into public.flash_offers (title, subtitle, badge_text, cta_text, cta_href, ends_at, is_active)
 select
   'دروب سترايك الجديد — خصم يصل إلى 25%',
-  'تشكيلة محدودة من الترينجات والهوديز الرياضية بخامات ثقيلة وقصّات أوفرسايز احترافية.',
+  'تشكيلة محدودة من الأطقم والهوديز الكاجوال بخامات قطنية ثقيلة وقصّات أوفرسايز عصرية.',
   'عرض لفترة محدودة',
   'تسوق العرض الآن',
   '#collections',

@@ -60,7 +60,7 @@ export function CollectionTabs({ products }: { products: Product[] }) {
             تشكيلة هاتريك المختارة
           </h2>
           <p className="text-sm text-on-surface-muted mt-1">
-            اختر الإطلالة المناسبة للتمرين أو الخروج اليومي
+            اختر الإطلالة المناسبة لخروجاتك اليومية
           </p>
         </div>
 
