@@ -266,7 +266,7 @@ export function ProductDetailView({ product }: { product: Product }) {
             </div>
             <div className="flex items-center gap-2.5 p-3 rounded-xl bg-surface-container border border-outline-variant text-xs">
               <ShieldCheck className="w-4 h-4 text-lime-text shrink-0" />
-              <span>ضمان جودة الخامة والاستبدال خلال 14 يوم</span>
+              <span>ضمان جودة الخامة والتغليف</span>
             </div>
           </div>
         </div>
