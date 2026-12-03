@@ -14,7 +14,7 @@ const TABS: { key: CollectionTag | "all"; label: string; icon: typeof Flame }[] 
 
 const CATEGORIES: { key: ProductCategory | "all"; label: string }[] = [
   { key: "all", label: "جميع الأقسام" },
-  { key: "tracksuits", label: "ترينجات" },
+  { key: "tracksuits", label: "أطقم كاجوال" },
   { key: "hoodies", label: "هوديز" },
   { key: "pants", label: "بناطيل وكارجو" },
   { key: "tees", label: "تيشيرتات" },
