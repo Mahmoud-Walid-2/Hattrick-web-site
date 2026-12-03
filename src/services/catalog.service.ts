@@ -17,8 +17,8 @@ export async function getActiveProducts(): Promise<Product[]> {
     .eq("is_active", true)
     .order("created_at", { ascending: false });
 
-  if (error || !data || data.length === 0) {
-    return FALLBACK_PRODUCTS;
+  if (error || !data) {
+    return [];
   }
 
   return data as Product[];
@@ -40,7 +40,7 @@ export async function getProductBySlug(slug: string): Promise<Product | null> {
     .single();
 
   if (error || !data) {
-    return FALLBACK_PRODUCTS.find((p) => p.slug === decoded) ?? null;
+    return null;
   }
 
   return data as Product;

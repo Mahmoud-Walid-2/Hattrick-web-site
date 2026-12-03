@@ -144,7 +144,16 @@ export function CollectionTabs({ products }: { products: Product[] }) {
         )}
       </div>
 
-      {filtered.length === 0 ? (
+      {products.length === 0 ? (
+        <div className="p-12 rounded-2xl bg-surface-container border border-outline-variant text-center space-y-2">
+          <p className="font-headline font-bold text-lg text-on-surface">
+            قريباً — جاري تجهيز الدروب الجديد
+          </p>
+          <p className="text-sm text-on-surface-muted">
+            لم يتم إضافة منتجات بعد. أضف منتجاتك من لوحة التحكم لتظهر هنا فوراً.
+          </p>
+        </div>
+      ) : filtered.length === 0 ? (
         <div className="p-12 rounded-2xl bg-surface-container border border-outline-variant text-center space-y-3">
           <p className="font-headline font-bold text-base text-on-surface">
             لا توجد منتجات مطابقة لبحثك
