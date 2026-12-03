@@ -5,14 +5,15 @@ import { HeroSection } from "@/components/store/HeroSection";
 import { CollectionTabs } from "@/components/store/CollectionTabs";
 import { ProductCard } from "@/components/store/ProductCard";
 import { FlashBanner } from "@/components/store/FlashBanner";
-import { getActiveFlashOffer, getActiveProducts } from "@/services/catalog.service";
+import { getActiveFlashOffer, getActiveProducts, getFeaturedPromo } from "@/services/catalog.service";
 
 export const dynamic = "force-dynamic";
 
 export default async function HomePage() {
-  const [products, flashOffer] = await Promise.all([
+  const [products, flashOffer, featuredPromo] = await Promise.all([
     getActiveProducts(),
     getActiveFlashOffer(),
+    getFeaturedPromo(),
   ]);
 
   const pantsProducts = products.filter((p) => p.category === "pants");
@@ -45,7 +46,7 @@ export default async function HomePage() {
           </section>
         )}
 
-        <FlashBanner />
+        <FlashBanner promo={featuredPromo} />
       </main>
 
       <Footer />

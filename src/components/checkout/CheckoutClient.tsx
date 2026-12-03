@@ -311,7 +311,7 @@ export function CheckoutClient({ shippingRates }: { shippingRates: ShippingRate[
                 dir="ltr"
                 value={promoInput}
                 onChange={(e) => setPromoInput(e.target.value)}
-                placeholder="HATTRICK10"
+                placeholder="أدخل كود الخصم"
                 className="flex-1 h-10 px-3 rounded-xl bg-surface-high border border-outline-variant focus:border-brand-lime outline-none font-mono text-sm uppercase text-on-surface"
               />
               <Button

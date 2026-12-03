@@ -1,4 +1,5 @@
 import { getPublicSupabase } from "@/lib/supabase/client";
+import { getAdminSupabase } from "@/lib/supabase/server";
 import {
   FALLBACK_FLASH_OFFER,
   FALLBACK_PRODUCTS,
@@ -76,8 +77,27 @@ export async function getActiveFlashOffer(): Promise<FlashOffer | null> {
     .maybeSingle();
 
   if (error || !data) {
-    return FALLBACK_FLASH_OFFER;
+    return null;
   }
 
   return data as FlashOffer;
+}
+
+export async function getFeaturedPromo(): Promise<{
+  code: string;
+  discount_type: "percentage" | "fixed";
+  discount_value: number;
+  min_order_amount: number;
+} | null> {
+  const supabase = getAdminSupabase();
+  if (!supabase) return null;
+
+  const { data } = await supabase
+    .from("promo_codes")
+    .select("code, discount_type, discount_value, min_order_amount")
+    .eq("is_active", true)
+    .limit(1)
+    .maybeSingle();
+
+  return data ?? null;
 }

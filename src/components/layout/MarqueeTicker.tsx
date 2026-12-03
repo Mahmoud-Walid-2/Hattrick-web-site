@@ -1,9 +1,9 @@
 import { Sparkles, Truck, Zap } from "lucide-react";
 
 const ITEMS = [
-  { icon: Zap, text: "دروب هاتريك سترايك الجديد متاح الآن" },
+  { icon: Zap, text: "كوليكشن هاتريك الجديد متاح الآن" },
   { icon: Truck, text: "الدفع عند الاستلام لجميع محافظات مصر" },
-  { icon: Sparkles, text: "استخدم كود HATTRICK10 لخصم 10% على طلبك" },
+  { icon: Sparkles, text: "خامات قطنية ثقيلة وقصّات أوفرسايز عصرية" },
 ];
 
 export function MarqueeTicker() {
