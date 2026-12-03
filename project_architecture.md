@@ -29,8 +29,11 @@ Full-stack Arabic (`dir="rtl"`) athletic streetwear e-commerce platform built wi
     - `admin/shipping/route.ts` — `GET`, `PATCH` governorate shipping rates CRUD.
     - `admin/offers/route.ts` — `GET`, `POST` flash offer & countdown management.
     - `admin/upload/route.ts` — `POST` image upload to Supabase Storage.
+    - `admin/bosta/ship/route.ts` — `POST` create Bosta shipment for an order.
+    - `webhooks/bosta/route.ts` — `POST` Bosta webhook receiver updating order status automatically.
 - `src/types/` — Domain interfaces (`product.ts`, `order.ts`, `store.ts`).
 - `src/lib/`
+  - `bosta/client.ts` — Bosta API v2 client, governorate city-code mapping, and state mapping.
   - `supabase/client.ts`, `server.ts` — Public & Service-Role Supabase clients.
   - `auth/admin-session.ts` — HMAC-SHA256 signed HTTP-only cookie helpers.
   - `constants/order-status.ts`, `mock-data.ts` — Order status metadata & fallback seed data when DB env is unconfigured.

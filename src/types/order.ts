@@ -20,6 +20,8 @@ export interface PublicOrderSummary {
   governorate: string;
   total: number;
   payment_method: "cod";
+  bosta_tracking_number?: string | null;
+  bosta_delivery_id?: string | null;
   created_at: string;
   updated_at: string;
 }

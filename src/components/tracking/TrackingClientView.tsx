@@ -91,6 +91,11 @@ export function TrackingClientView({
             <h1 className="font-mono font-bold text-2xl text-on-surface mt-0.5">
               {summary.order_code}
             </h1>
+            {summary.bosta_tracking_number && (
+              <p className="text-xs text-lime-text font-mono mt-1">
+                بوليصة بوسطة: {summary.bosta_tracking_number}
+              </p>
+            )}
           </div>
 
           <div className="flex items-center gap-3">

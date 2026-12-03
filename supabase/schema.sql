@@ -84,9 +84,14 @@ create table if not exists public.orders (
   total numeric(10, 2) not null check (total >= 0),
   promo_code text,
   payment_method text not null default 'cod' check (payment_method in ('cod')),
+  bosta_tracking_number text,
+  bosta_delivery_id text,
   created_at timestamptz not null default now(),
   updated_at timestamptz not null default now()
 );
+
+alter table public.orders add column if not exists bosta_tracking_number text;
+alter table public.orders add column if not exists bosta_delivery_id text;
 
 -- 7. Order Items
 create table if not exists public.order_items (

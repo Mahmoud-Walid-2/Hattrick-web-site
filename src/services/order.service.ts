@@ -10,7 +10,7 @@ export async function getPublicOrderByToken(
   const { data, error } = await supabase
     .from("orders")
     .select(
-      "order_code, tracking_token, status, governorate, total, payment_method, created_at, updated_at"
+      "order_code, tracking_token, status, governorate, total, payment_method, bosta_tracking_number, created_at, updated_at"
     )
     .eq("tracking_token", token)
     .maybeSingle();

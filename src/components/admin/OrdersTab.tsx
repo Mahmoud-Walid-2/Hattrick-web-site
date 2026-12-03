@@ -1,12 +1,13 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { RefreshCw } from "lucide-react";
+import { RefreshCw, Truck } from "lucide-react";
 import { ORDER_STATUS_MAP } from "@/lib/constants/order-status";
 import { formatEGP } from "@/lib/utils/format";
 import { OrderStatus, PrivateOrderDetails } from "@/types/order";
 import { useToast } from "@/context/ToastContext";
 import { Badge } from "@/components/ui/Badge";
+import { Button } from "@/components/ui/Button";
 
 interface AdminOrder extends PrivateOrderDetails {
   id: string;
@@ -17,6 +18,7 @@ export function OrdersTab() {
   const [orders, setOrders] = useState<AdminOrder[]>([]);
   const [loading, setLoading] = useState(true);
   const [filter, setFilter] = useState<string>("all");
+  const [shippingId, setShippingId] = useState<string | null>(null);
 
   const loadOrders = async () => {
     setLoading(true);
@@ -44,6 +46,26 @@ export function OrdersTab() {
       showToast("تم تحديث حالة الطلب");
     } else {
       showToast("تعذر تحديث الحالة", "error");
+    }
+  };
+
+  const sendToBosta = async (orderId: string) => {
+    setShippingId(orderId);
+    try {
+      const res = await fetch("/api/admin/bosta/ship", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ order_id: orderId }),
+      });
+      const data = await res.json();
+      if (!res.ok) {
+        showToast(data.error || "تعذر إرسال الشحنة لبوسطة", "error");
+      } else {
+        showToast(`تم إنشاء بوليصة بوسطة: ${data.bosta_tracking_number}`);
+        loadOrders();
+      }
+    } finally {
+      setShippingId(null);
     }
   };
 
@@ -103,19 +125,36 @@ export function OrdersTab() {
                   <Badge variant={order.status === "cancelled" ? "error" : "lime"}>
                     {ORDER_STATUS_MAP[order.status].label}
                   </Badge>
+                  {order.bosta_tracking_number && (
+                    <Badge variant="outline">بوسطة: {order.bosta_tracking_number}</Badge>
+                  )}
                 </div>
 
-                <select
-                  value={order.status}
-                  onChange={(e) => updateStatus(order.id, e.target.value as OrderStatus)}
-                  className="h-9 px-3 rounded-lg bg-surface-high border border-outline-variant text-xs font-headline font-bold text-on-surface outline-none"
-                >
+                <div className="flex items-center gap-2">
+                  {!order.bosta_tracking_number && order.status !== "cancelled" && (
+                    <Button
+                      type="button"
+                      size="sm"
+                      variant="secondary"
+                      loading={shippingId === order.id}
+                      onClick={() => sendToBosta(order.id)}
+                    >
+                      <Truck className="w-3.5 h-3.5 text-lime-text" />
+                      <span>إرسال لبوسطة</span>
+                    </Button>
+                  )}
+                  <select
+                    value={order.status}
+                    onChange={(e) => updateStatus(order.id, e.target.value as OrderStatus)}
+                    className="h-9 px-3 rounded-lg bg-surface-high border border-outline-variant text-xs font-headline font-bold text-on-surface outline-none"
+                  >
                   <option value="pending">تم استلام الطلب</option>
                   <option value="preparing">قيد التجهيز</option>
                   <option value="shipped">خرج للتوصيل</option>
-                  <option value="delivered">تم التوصيل</option>
-                  <option value="cancelled">ملغي</option>
-                </select>
+                    <option value="delivered">تم التوصيل</option>
+                    <option value="cancelled">ملغي</option>
+                  </select>
+                </div>
               </div>
 
               <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 text-xs">
