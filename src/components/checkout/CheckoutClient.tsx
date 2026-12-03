@@ -1,6 +1,6 @@
 "use client";
 
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { useRouter } from "next/navigation";
 import Link from "next/link";
 import { Banknote, CheckCircle2, MapPin, Phone, ShoppingBag, Tag, User } from "lucide-react";
@@ -28,13 +28,40 @@ export function CheckoutClient({ shippingRates }: { shippingRates: ShippingRate[
 
   const [submitting, setSubmitting] = useState(false);
   const [formError, setFormError] = useState<string | null>(null);
+  const [bostaFee, setBostaFee] = useState<number | null>(null);
+  const [bostaFeeLoading, setBostaFeeLoading] = useState(false);
 
   const selectedRate = useMemo(
     () => shippingRates.find((r) => r.governorate === governorate) ?? shippingRates[0],
     [shippingRates, governorate]
   );
 
-  const shippingFee = selectedRate?.fee ?? 0;
+  useEffect(() => {
+    if (!governorate) return;
+    let active = true;
+    setBostaFeeLoading(true);
+    fetch("/api/shipping/bosta-quote", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ governorate, subtotal }),
+    })
+      .then((r) => r.json())
+      .then((d) => {
+        if (!active) return;
+        setBostaFee(typeof d?.fee === "number" ? d.fee : null);
+      })
+      .catch(() => {
+        if (active) setBostaFee(null);
+      })
+      .finally(() => {
+        if (active) setBostaFeeLoading(false);
+      });
+    return () => {
+      active = false;
+    };
+  }, [governorate, subtotal]);
+
+  const shippingFee = bostaFee ?? selectedRate?.fee ?? 0;
   const discount = appliedPromo?.discount ?? 0;
   const total = Math.max(subtotal - discount, 0) + shippingFee;
 
@@ -312,8 +339,12 @@ export function CheckoutClient({ shippingRates }: { shippingRates: ShippingRate[
               </div>
             )}
             <div className="flex justify-between text-on-surface-muted">
-              <span>الشحن ({governorate})</span>
-              <span className="font-mono tabular-nums">{formatEGP(shippingFee)}</span>
+              <span>
+                الشحن ({governorate}) {bostaFee !== null ? "• بوسطة" : ""}
+              </span>
+              <span className="font-mono tabular-nums">
+                {bostaFeeLoading ? "..." : formatEGP(shippingFee)}
+              </span>
             </div>
             <div className="pt-3 border-t border-outline-variant flex justify-between items-baseline">
               <span className="font-headline font-bold text-base text-on-surface">الإجمالي النهائي</span>

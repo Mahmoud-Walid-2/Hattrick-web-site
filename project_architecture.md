@@ -22,6 +22,7 @@ Full-stack Arabic (`dir="rtl"`) athletic streetwear e-commerce platform built wi
     - `orders/lookup/route.ts` — `POST` lookup tracking token by order code + phone.
     - `orders/track/route.ts` — `POST` phone verification to unlock private order details.
     - `promos/validate/route.ts` — `POST` promo code validation against cart subtotal.
+    - `shipping/bosta-quote/route.ts` — `POST` live Bosta shipping fee quote from Gharbia.
     - `admin/auth/route.ts` — `POST` PIN login, `DELETE` logout, `GET` session check.
     - `admin/products/route.ts` — `GET`, `POST`, `PATCH` (stock & add variant), `DELETE` product & variant CRUD.
     - `admin/orders/route.ts` — `GET`, `PATCH` order listing and status updates.

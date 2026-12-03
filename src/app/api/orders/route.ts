@@ -1,5 +1,6 @@
 import { NextResponse } from "next/server";
 import { getAdminSupabase } from "@/lib/supabase/server";
+import { calculateBostaShippingFee } from "@/lib/bosta/client";
 import { isValidEgyptianPhone, normalizeEgyptianPhone } from "@/lib/utils/format";
 import { CreateOrderPayload } from "@/types/order";
 
@@ -47,6 +48,7 @@ export async function POST(req: Request) {
     }
 
     const normalizedPhone = normalizeEgyptianPhone(rawPhone);
+    const liveBostaFee = await calculateBostaShippingFee(governorate, 1000);
 
     const { data, error } = await supabase.rpc("create_cod_order", {
       p_customer_name: name,
@@ -56,6 +58,7 @@ export async function POST(req: Request) {
       p_notes: notes,
       p_promo_code: promoCode,
       p_items: items,
+      p_shipping_fee: liveBostaFee,
     });
 
     if (error) {

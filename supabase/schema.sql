@@ -142,7 +142,8 @@ create or replace function public.create_cod_order(
   p_address text,
   p_notes text,
   p_promo_code text,
-  p_items jsonb
+  p_items jsonb,
+  p_shipping_fee numeric default null
 ) returns jsonb
 language plpgsql
 security definer
@@ -165,13 +166,17 @@ begin
     raise exception 'السلة فارغة';
   end if;
 
-  -- 1. Lookup Shipping Rate
-  select fee into v_shipping_fee
-  from public.shipping_rates
-  where governorate = p_governorate and is_active = true;
+  -- 1. Lookup Shipping Rate (prefer live Bosta fee if passed)
+  if p_shipping_fee is not null and p_shipping_fee >= 0 then
+    v_shipping_fee := p_shipping_fee;
+  else
+    select fee into v_shipping_fee
+    from public.shipping_rates
+    where governorate = p_governorate and is_active = true;
 
-  if not found then
-    raise exception 'المحافظة غير مدعومة حالياً للشحن';
+    if not found then
+      raise exception 'المحافظة غير مدعومة حالياً للشحن';
+    end if;
   end if;
 
   -- 2. Validate & Lock Variants
